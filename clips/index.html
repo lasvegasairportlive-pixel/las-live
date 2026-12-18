@@ -885,7 +885,7 @@
               <p class="price-kicker" id="priceLabel">Your price</p>
               <p class="readout" id="priceReadout" aria-hidden="true">$15</p>
               <div class="slider-wrap">
-                <input id="price" type="range" min="5" max="100" step="1" value="15" aria-labelledby="priceLabel" aria-valuetext="$15">
+                <input id="price" type="range" min="2.5" max="100" step="0.5" value="15" aria-labelledby="priceLabel" aria-valuetext="$15">
               </div>
               <div class="ends">
                 <span id="minLabel">$5</span>
@@ -1082,6 +1082,9 @@
         state.tier = selectedTier();
         var tier = currentTier();
         var raw = Number(slider.value);
+        slider.min = String(tier.min);
+        slider.max = String(tier.max);
+        slider.step = String(tier.step);
         if (!isNaN(raw)) {
           state.prices[state.tier] = snap(raw, tier.min, tier.max, tier.step);
         }
@@ -1383,14 +1386,28 @@
         document.getElementById("flight").focus();
       });
 
+      var dateTouched = false;
+      var formTouched = false;
+      var presetsTier = null;
+
+      dateInput.addEventListener("input", function () { dateTouched = true; });
+      dateInput.addEventListener("change", function () { dateTouched = true; });
+      form.addEventListener("pointerdown", function () { formTouched = true; });
+      form.addEventListener("keydown", function () { formTouched = true; });
+
       function restoreFormState() {
         syncFromDom();
-        if (!dateInput.value) dateInput.value = todayInPT();
-        renderPresets();
+        if (!dateTouched && !dateInput.value) dateInput.value = todayInPT();
+        if (presetsTier !== state.tier) {
+          renderPresets();
+          presetsTier = state.tier;
+        }
         updateUI(true);
       }
 
-      window.addEventListener("pageshow", restoreFormState);
+      window.addEventListener("pageshow", function (event) {
+        if (event.persisted || !formTouched) restoreFormState();
+      });
       restoreFormState();
     })();
   </script>
