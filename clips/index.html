@@ -515,7 +515,8 @@
     }
 
     .fields { display: flex; flex-direction: column; gap: 12px; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { min-width: 0; }
+    .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
     fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
     .label-row, legend, .field label {
       display: block;
@@ -528,6 +529,8 @@
     .req { color: #f0b2a4; }
     .field input, .field textarea {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(0, 0, 0, 0.38);
@@ -745,14 +748,7 @@
     .ghost:hover { border-color: rgba(255, 255, 255, 0.4); }
     .ghost:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
 
-    .hp {
-      position: absolute;
-      left: -10000px;
-      top: auto;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-    }
+    .hp { display: none; }
     .noscript {
       margin-top: 12px;
       color: var(--silver);
@@ -790,10 +786,12 @@
       .tier-name { font-size: 15px; }
       .tier-blurb { font-size: 12.5px; }
     }
+    @media (max-width: 480px) {
+      .row { grid-template-columns: 1fr; }
+    }
     @media (max-width: 360px) {
       .tiers { grid-template-columns: 1fr; }
       .tier-body { min-height: 0; }
-      .row { grid-template-columns: 1fr; }
       .brand-name { font-size: 13px; }
       .socials a { width: 30px; height: 30px; }
       .readout { font-size: 64px; }
@@ -943,8 +941,7 @@
             </div>
 
             <div class="hp" aria-hidden="true">
-              <label for="honey">Company</label>
-              <input id="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" value="">
+              <input id="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" readonly value="">
             </div>
 
             <div class="actions">
@@ -1071,8 +1068,23 @@
         return String(value || "").replace(/[\r\n]+/g, " ").trim();
       }
 
+      function selectedTier() {
+        var checked = form.querySelector('input[name="tier"]:checked');
+        if (checked && TIERS[checked.value]) return checked.value;
+        return state.tier;
+      }
+
       function currentTier() {
         return TIERS[state.tier];
+      }
+
+      function syncFromDom() {
+        state.tier = selectedTier();
+        var tier = currentTier();
+        var raw = Number(slider.value);
+        if (!isNaN(raw)) {
+          state.prices[state.tier] = snap(raw, tier.min, tier.max, tier.step);
+        }
       }
 
       function renderPresets() {
@@ -1153,6 +1165,7 @@
       }
 
       function readFields() {
+        syncFromDom();
         var tier = currentTier();
         var movement = form.querySelector('input[name="movement"]:checked');
         return {
@@ -1235,6 +1248,12 @@
         formAlert.hidden = false;
       }
 
+      function refreshMailto() {
+        var link = formAlert.querySelector(".mail-fallback");
+        if (!link) return;
+        link.href = buildMailto(readFields());
+      }
+
       function showSendError(fields) {
         formAlert.replaceChildren();
         var p = document.createElement("p");
@@ -1243,6 +1262,9 @@
         link.className = "mail-fallback";
         link.href = buildMailto(fields);
         link.textContent = "Email this request";
+        link.addEventListener("click", function () {
+          link.href = buildMailto(readFields());
+        });
         formAlert.append(p, link);
         formAlert.hidden = false;
         formAlert.scrollIntoView({ block: "nearest" });
@@ -1297,10 +1319,13 @@
       });
 
       slider.addEventListener("input", function () {
-        var tier = currentTier();
-        state.prices[state.tier] = snap(Number(slider.value), tier.min, tier.max, tier.step);
+        syncFromDom();
         updateUI(false);
+        refreshMailto();
       });
+
+      form.addEventListener("input", refreshMailto);
+      form.addEventListener("change", refreshMailto);
 
       form.addEventListener("submit", function (event) {
         event.preventDefault();
@@ -1358,9 +1383,15 @@
         document.getElementById("flight").focus();
       });
 
-      dateInput.value = todayInPT();
-      renderPresets();
-      updateUI(true);
+      function restoreFormState() {
+        syncFromDom();
+        if (!dateInput.value) dateInput.value = todayInPT();
+        renderPresets();
+        updateUI(true);
+      }
+
+      window.addEventListener("pageshow", restoreFormState);
+      restoreFormState();
     })();
   </script>
 </body>
