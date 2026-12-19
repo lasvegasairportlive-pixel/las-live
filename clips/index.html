@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b14">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Name your price for the actual 4K photo or video of your flight at Harry Reid (LAS). Pay $0 today. You only pay after we confirm our camera caught your plane cleanly.">
+  <meta property="og:title" content="Get the Actual 4K Footage of Your Flight in Las Vegas">
+  <meta property="og:description" content="Name your price. Pay $0 today. You only pay after we confirm our camera caught your plane cleanly.">
+  <meta property="og:type" content="website">
+  <title>Get Your Flight Footage — LAS Vegas Airport LIVE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://formsubmit.co">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23CE3F22'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #070b14;
+      --red: #ce3f22;
+      --red-hot: #e24a32;
+      --cream: #f3eade;
+      --silver: #d2c8be;
+      --muted: #b7aea3;
+      --amber: #eaa433;
+      --gold: #f0c14a;
+      --line: rgba(255, 255, 255, 0.1);
+      --card: rgba(8, 10, 16, 0.84);
+      --fill: 10.53%;
+      --safe-t: env(safe-area-inset-top, 0px);
+      --safe-b: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: Inter, "Helvetica Neue", system-ui, sans-serif;
+      color: var(--cream);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    button, input, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+    img { max-width: 100%; }
+    ::selection { background: rgba(206, 63, 34, 0.55); color: #fff; }
+
+    .sky {
+      min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse 90% 46% at 50% -8%, rgba(206, 63, 34, 0.24), transparent 58%),
+        radial-gradient(ellipse 70% 38% at 50% 110%, rgba(234, 164, 51, 0.14), transparent 55%),
+        radial-gradient(ellipse 42% 28% at 88% 18%, rgba(217, 133, 41, 0.1), transparent 62%),
+        linear-gradient(180deg, #0c1018 0%, #070b14 42%, #05070d 100%);
+    }
+    .sky::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.5), transparent),
+        radial-gradient(1px 1px at 28% 8%, rgba(255,255,255,.32), transparent),
+        radial-gradient(1.5px 1.5px at 73% 12%, rgba(255,255,255,.48), transparent),
+        radial-gradient(1px 1px at 88% 26%, rgba(255,255,255,.28), transparent),
+        radial-gradient(1px 1px at 8% 48%, rgba(255,255,255,.25), transparent),
+        radial-gradient(1.3px 1.3px at 94% 58%, rgba(255,255,255,.38), transparent),
+        radial-gradient(1px 1px at 18% 72%, rgba(255,255,255,.2), transparent),
+        radial-gradient(1px 1px at 62% 6%, rgba(255,255,255,.42), transparent);
+      opacity: 0.75;
+      z-index: 0;
+    }
+    .atmosphere {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .atmosphere-logo {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: min(820px, 130vw);
+      height: auto;
+      transform: translate(-50%, -50%);
+      filter: blur(22px) brightness(0.55) saturate(0.85);
+      opacity: 0.42;
+      animation: drift 22s ease-in-out infinite alternate;
+    }
+    .glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(30px);
+      pointer-events: none;
+    }
+    .glow-a {
+      width: 460px;
+      height: 460px;
+      left: -140px;
+      top: -160px;
+      background: radial-gradient(circle, rgba(206, 63, 34, 0.55), transparent 68%);
+      animation: glowshift 16s ease-in-out infinite alternate;
+    }
+    .glow-b {
+      width: 520px;
+      height: 340px;
+      right: -160px;
+      bottom: -120px;
+      background: radial-gradient(circle, rgba(234, 164, 51, 0.32), transparent 70%);
+      animation: glowshift 18s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes drift {
+      from { transform: translate(-54%, -52%) scale(1); }
+      to { transform: translate(-46%, -46%) scale(1.06); }
+    }
+    @keyframes glowshift {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(24px, 18px, 0); }
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(255, 59, 48, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .atmosphere-logo, .glow, .dot { animation: none; }
+    }
+    @media (max-width: 700px) {
+      .atmosphere-logo {
+        filter: blur(14px) brightness(0.5) saturate(0.8);
+        opacity: 0.34;
+        width: 150vw;
+      }
+    }
+
+    .column {
+      position: relative;
+      z-index: 1;
+      width: min(680px, calc(100% - 20px));
+      margin: 0 auto;
+      padding: calc(10px + var(--safe-t)) 0 calc(22px + var(--safe-b));
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 0 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      color: inherit;
+      text-decoration: none;
+    }
+    .brand img {
+      height: 44px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.5));
+    }
+    .brand-name {
+      display: flex;
+      flex-direction: column;
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      font-size: 14.5px;
+      line-height: 1.02;
+      color: var(--cream);
+    }
+    .socials { display: flex; gap: 5px; flex: 0 0 auto; }
+    .socials a {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: var(--cream);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+    .socials a:hover {
+      background: rgba(206, 63, 34, 0.22);
+      border-color: rgba(206, 63, 34, 0.85);
+      transform: translateY(-1px);
+    }
+    .socials a:focus-visible {
+      outline: 2px solid var(--cream);
+      outline-offset: 2px;
+    }
+    .socials svg { width: 15px; height: 15px; fill: currentColor; display: block; }
+
+    .hero { padding: 2px 2px 0; }
+    .live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 28px;
+      padding: 0 10px 0 9px;
+      border-radius: 999px;
+      background: rgba(206, 63, 34, 0.14);
+      border: 1px solid rgba(206, 63, 34, 0.5);
+      color: #ffe8e2;
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.11em;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff3b30;
+      box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.7);
+      animation: pulse 1.7s ease-out infinite;
+    }
+    h1 {
+      margin: 10px 0 8px;
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-weight: 800;
+      font-size: clamp(36px, 9.4vw, 46px);
+      line-height: 0.9;
+      letter-spacing: -0.01em;
+      color: #fff;
+      text-wrap: balance;
+    }
+    h1 em { font-style: normal; color: var(--gold); }
+    .sub {
+      margin: 0;
+      max-width: 38em;
+      color: var(--silver);
+      font-size: 15.5px;
+      line-height: 1.45;
+    }
+    .sub strong { color: #fff; font-weight: 700; }
+    .values {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .values li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.3;
+      color: var(--cream);
+    }
+    .values svg {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+      margin-top: 1px;
+      color: var(--amber);
+    }
+
+    .card {
+      position: relative;
+      margin-top: 16px;
+      padding: 16px 16px 14px;
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px) saturate(1.15);
+      -webkit-backdrop-filter: blur(16px) saturate(1.15);
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      top: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, transparent, var(--red) 30%, var(--amber) 70%, transparent);
+    }
+    .step + .step {
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
+    }
+    .step-kicker {
+      margin: 0 0 2px;
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f0b2a4;
+    }
+    .step h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #fff;
+    }
+
+    .tiers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .tier { position: relative; display: block; cursor: pointer; }
+    .tier input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+    }
+    .tier-body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-height: 118px;
+      height: 100%;
+      padding: 12px 28px 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tier:hover .tier-body { border-color: rgba(255, 255, 255, 0.28); }
+    .tier input:checked + .tier-body {
+      border-color: #e15a42;
+      background: rgba(206, 63, 34, 0.16);
+      box-shadow: inset 0 0 0 1px var(--red);
+    }
+    .tier input:focus-visible + .tier-body {
+      outline: 2px solid var(--cream);
+      outline-offset: 2px;
+    }
+    .tier-body::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: transparent;
+    }
+    .tier input:checked + .tier-body::after {
+      border-color: var(--red);
+      background:
+        radial-gradient(circle at center, transparent 0 4px, transparent 4px),
+        var(--red);
+      box-shadow: inset 0 0 0 4px var(--red);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.2 6.4 11.4 12.8 4.6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-size: 12px 12px;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .tier-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #fff;
+      padding-right: 4px;
+    }
+    .tier-price {
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0.02em;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+    .tier-blurb {
+      margin: 2px 0 0;
+      color: var(--silver);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .stream-note {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .price-kicker {
+      margin: 0;
+      text-align: center;
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .readout {
+      margin: 0;
+      text-align: center;
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-weight: 800;
+      font-size: 76px;
+      line-height: 0.88;
+      letter-spacing: -0.03em;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+    .slider-wrap { margin-top: 8px; padding: 0 2px; }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 34px;
+      margin: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]:focus { outline: none; }
+    input[type="range"]:focus-visible {
+      outline: 2px solid rgba(243, 234, 222, 0.85);
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--red-hot) var(--fill), rgba(255, 255, 255, 0.16) var(--fill));
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      margin-top: -11px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--red);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--red-hot) var(--fill), rgba(255, 255, 255, 0.16) var(--fill));
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border: 3px solid var(--red);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+    .ends {
+      display: flex;
+      justify-content: space-between;
+      margin-top: -2px;
+      color: var(--muted);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .preset {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: transparent;
+      color: var(--cream);
+      font-size: 13.5px;
+      font-weight: 650;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .preset:hover { border-color: rgba(255, 255, 255, 0.4); }
+    .preset:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+    .preset.is-on {
+      background: var(--cream);
+      border-color: var(--cream);
+      color: #16130f;
+    }
+    .thanks {
+      margin: 10px 0 0;
+      min-height: 2.7em;
+      text-align: center;
+      color: #ead7b6;
+      font-size: 13.5px;
+      line-height: 1.4;
+    }
+
+    .fields { display: flex; flex-direction: column; gap: 12px; }
+    .field { min-width: 0; }
+    .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+    fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    .label-row, legend, .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--silver);
+    }
+    .req { color: #f0b2a4; }
+    .field input, .field textarea {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.38);
+      color: #fff;
+      font-size: 16px;
+      line-height: 1.3;
+      padding: 0 12px;
+      height: 48px;
+    }
+    .field textarea {
+      height: auto;
+      min-height: 78px;
+      padding: 12px;
+      resize: vertical;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #8d847b; }
+    .field input:focus, .field textarea:focus {
+      outline: 2px solid rgba(206, 63, 34, 0.9);
+      outline-offset: 1px;
+      border-color: transparent;
+    }
+    .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] {
+      border-color: #e07060;
+    }
+    .field input:-webkit-autofill {
+      -webkit-text-fill-color: #fff;
+      caret-color: #fff;
+      box-shadow: 0 0 0 1000px #141820 inset;
+    }
+    .err {
+      margin: 5px 0 0;
+      color: #ffb4a8;
+      font-size: 12.5px;
+      line-height: 1.35;
+    }
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .seg label { position: relative; margin: 0; }
+    .seg input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+    .seg span {
+      display: grid;
+      place-items: center;
+      height: 40px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 650;
+      font-weight: 600;
+      color: var(--silver);
+    }
+    .seg input:checked + span {
+      background: var(--red);
+      color: #fff;
+    }
+    .seg input:focus-visible + span {
+      outline: 2px solid var(--cream);
+      outline-offset: 2px;
+    }
+
+    .actions { margin-top: 16px; }
+    .status {
+      margin: 0 0 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(206, 63, 34, 0.12);
+      border: 1px solid rgba(206, 63, 34, 0.45);
+      color: #ffe1d8;
+      font-size: 13.5px;
+      line-height: 1.4;
+    }
+    .status p { margin: 0; }
+    .mail-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+      min-height: 44px;
+      border-radius: 12px;
+      background: var(--cream);
+      color: #1a120e;
+      font-weight: 700;
+      font-size: 14.5px;
+      text-decoration: none;
+    }
+    .mail-fallback:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .cta {
+      width: 100%;
+      min-height: 56px;
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(180deg, #e4543a 0%, #c4331c 100%);
+      color: #fff;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.011em;
+      line-height: 1.25;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(206, 63, 34, 0.38);
+    }
+    .cta:hover { filter: brightness(1.06); }
+    .cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .cta:active { transform: translateY(1px); }
+    .cta:disabled { cursor: progress; filter: saturate(0.85) brightness(0.96); }
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      display: none;
+      flex: 0 0 auto;
+      animation: spin 0.7s linear infinite;
+    }
+    .cta.is-loading .spinner { display: block; }
+    .risk {
+      margin: 8px auto 0;
+      max-width: 46ch;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .confirm { text-align: center; padding: 6px 2px 2px; }
+    .confirm-mark {
+      width: 52px;
+      height: 52px;
+      margin: 4px auto 12px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(206, 63, 34, 0.18);
+      color: #fff;
+    }
+    .confirm-mark svg { width: 26px; height: 26px; }
+    .confirm h2 {
+      margin: 0;
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .confirm-lead {
+      margin: 4px 0 14px;
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--gold);
+    }
+    .confirm dl {
+      margin: 0 0 14px;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 8px 12px;
+      align-items: baseline;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .confirm dt {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .confirm dd {
+      margin: 0;
+      text-align: right;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #fff;
+      overflow-wrap: anywhere;
+    }
+    .confirm-next {
+      margin: 0;
+      color: var(--silver);
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+    .ghost {
+      margin-top: 14px;
+      width: 100%;
+      height: 46px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: transparent;
+      color: var(--cream);
+      font-size: 14.5px;
+      font-weight: 650;
+      font-weight: 600;
+    }
+    .ghost:hover { border-color: rgba(255, 255, 255, 0.4); }
+    .ghost:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+
+    .hp { display: none; }
+    .noscript {
+      margin-top: 12px;
+      color: var(--silver);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .noscript a { color: var(--gold); }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+    footer .tm {
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--silver);
+      font-size: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .brand img { height: 54px; }
+      .brand-name { flex-direction: row; gap: 0.4em; font-size: 18px; letter-spacing: 0.09em; }
+      .socials { gap: 8px; }
+      .socials a { width: 36px; height: 36px; border-radius: 11px; }
+      .socials svg { width: 16px; height: 16px; }
+      .column { padding-top: calc(18px + var(--safe-t)); }
+      h1 { font-size: 58px; margin-top: 14px; }
+      .sub { font-size: 17px; }
+      .card { margin-top: 20px; padding: 20px 20px 16px; }
+      .readout { font-size: 88px; }
+      .tier-name { font-size: 15px; }
+      .tier-blurb { font-size: 12.5px; }
+    }
+    @media (max-width: 480px) {
+      .row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 360px) {
+      .tiers { grid-template-columns: 1fr; }
+      .tier-body { min-height: 0; }
+      .brand-name { font-size: 13px; }
+      .socials a { width: 30px; height: 30px; }
+      .readout { font-size: 64px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky">
+    <div class="atmosphere" aria-hidden="true">
+      <img class="atmosphere-logo" src="logo.webp" alt="" width="360" height="333">
+      <div class="glow glow-a"></div>
+      <div class="glow glow-b"></div>
+    </div>
+
+    <div class="column">
+      <header class="top">
+        <a class="brand" href="../">
+          <img src="logo.webp" alt="" width="360" height="333">
+          <span class="brand-name"><span>LAS Vegas</span><span>Airport LIVE</span></span>
+        </a>
+        <nav class="socials" aria-label="Social">
+          <a href="https://www.youtube.com/@LASvegasairportLIVE" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3.05 3.05 0 0 0-2.15-2.16C19.4 3.6 12 3.6 12 3.6s-7.4 0-9.35.44A3.05 3.05 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.05 3.05 0 0 0 2.15 2.16C4.6 20.4 12 20.4 12 20.4s7.4 0 9.35-.44a3.05 3.05 0 0 0 2.15-2.16A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8ZM9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@LASvegasairportLIVE" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.15 7.15a5.86 5.86 0 0 1-3.43-1.12v7.4a6.18 6.18 0 1 1-6.18-6.18c.13 0 .26 0 .38.02v3.04a3.16 3.16 0 1 0 2.22 3.02V2.4h2.96a5.87 5.87 0 0 0 4.05 4.73v2.02Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/LASvegasairportLIVE" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.4A4.6 4.6 0 1 0 16.6 12 4.61 4.61 0 0 0 12 7.4Zm0 7.6A3 3 0 1 1 15 12a3 3 0 0 1-3 3Zm5.8-8.85a1.08 1.08 0 1 0 1.08 1.08 1.08 1.08 0 0 0-1.08-1.08ZM21.1 5.3a5.6 5.6 0 0 0-3.4-3.4 9.28 9.28 0 0 0-3.07-.57C13.4 1.25 13.05 1.24 12 1.24s-1.4 0-2.63.09a9.28 9.28 0 0 0-3.07.57 5.6 5.6 0 0 0-3.4 3.4 9.28 9.28 0 0 0-.57 3.07C2.24 10.6 2.24 10.95 2.24 12s0 1.4.09 2.63a9.28 9.28 0 0 0 .57 3.07 5.6 5.6 0 0 0 3.4 3.4 9.28 9.28 0 0 0 3.07.57c1.23.08 1.58.09 2.63.09s1.4 0 2.63-.09a9.28 9.28 0 0 0 3.07-.57 5.6 5.6 0 0 0 3.4-3.4 9.28 9.28 0 0 0 .57-3.07c.08-1.23.09-1.58.09-2.63s0-1.4-.09-2.63a9.28 9.28 0 0 0-.57-3.07ZM19.5 17.5a3.9 3.9 0 0 1-2.2 2.2 7.4 7.4 0 0 1-2.47.46c-1.21.06-1.58.07-4.66.07s-3.45-.01-4.66-.07a7.4 7.4 0 0 1-2.47-.46 3.9 3.9 0 0 1-2.2-2.2 7.4 7.4 0 0 1-.46-2.47C.32 15.45.3 15.08.3 12s.01-3.45.07-4.66a7.4 7.4 0 0 1 .46-2.47 3.9 3.9 0 0 1 2.2-2.2 7.4 7.4 0 0 1 2.47-.46C6.71 2.15 7.08 2.14 12 2.14s5.29.01 6.5.07a7.4 7.4 0 0 1 2.47.46 3.9 3.9 0 0 1 2.2 2.2 7.4 7.4 0 0 1 .46 2.47c.06 1.21.07 1.58.07 4.66s-.01 3.45-.07 4.66a7.4 7.4 0 0 1-.46 2.47Z"/></svg>
+          </a>
+          <a href="https://x.com/LIVE_LAS_vegas" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 3.2h3.13l-6.84 7.82L22 20.8h-6.17l-4.83-6.32-5.52 6.32H2.34l7.32-8.37L2 3.2h6.32l4.36 5.78 4.92-5.78Zm-1.1 15.8h1.73L7.57 4.9H5.7l10.8 14.1Z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/LASvegasairportLIVE" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 8.5V6.7c0-.7.5-1.1 1.2-1.1h1.3V3h-2.3C11.7 3 11 5.1 11 6.6v1.9H9v2.7h2V21h3.5v-9.8h2.4l.4-2.7h-2.8Z"/></svg>
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <p class="live"><span class="dot" aria-hidden="true"></span>LIVE 24/7 • HARRY REID (LAS)</p>
+          <h1>Get the Actual <em>4K Footage</em> of Your Flight in Las Vegas.</h1>
+          <p class="sub">Name your price. <strong>Pay $0 today.</strong> You only pay after we confirm our camera caught your plane cleanly.</p>
+          <ul class="values">
+            <li>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.2 6.2 11.5 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Pulled from our 4K LAS live feed
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.2 6.2 11.5 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Real Las Vegas Tower audio
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.2 6.2 11.5 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              If we missed it, you pay $0
+            </li>
+          </ul>
+        </section>
+
+        <section class="card" id="request" aria-labelledby="request-title">
+          <h2 id="request-title" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Clip request</h2>
+          <form id="clipForm" novalidate>
+            <div class="step">
+              <p class="step-kicker">Step 1</p>
+              <h2>Pick Photo or Video</h2>
+              <div class="tiers" role="radiogroup" aria-label="Pick photo or video">
+                <label class="tier">
+                  <input type="radio" name="tier" value="photo">
+                  <span class="tier-body">
+                    <span class="tier-name">Photo / Screenshot</span>
+                    <span class="tier-price">From $2.50</span>
+                    <span class="tier-blurb">Crisp still frame pulled from our 4K LAS broadcast.</span>
+                  </span>
+                </label>
+                <label class="tier">
+                  <input type="radio" name="tier" value="video" checked>
+                  <span class="tier-body">
+                    <span class="tier-name">HD Video Clip</span>
+                    <span class="tier-price">From $5</span>
+                    <span class="tier-blurb">Full stream camera clip with real Las Vegas Tower audio.</span>
+                  </span>
+                </label>
+              </div>
+              <p class="stream-note">Straight from the stream camera.</p>
+            </div>
+
+            <div class="step">
+              <p class="step-kicker">Step 2</p>
+              <h2>Slide what it's worth to you</h2>
+              <p class="price-kicker" id="priceLabel">Your price</p>
+              <p class="readout" id="priceReadout" aria-hidden="true">$15</p>
+              <div class="slider-wrap">
+                <input id="price" type="range" min="2.5" max="100" step="0.5" value="15" aria-labelledby="priceLabel" aria-valuetext="$15">
+              </div>
+              <div class="ends">
+                <span id="minLabel">$5</span>
+                <span id="maxLabel">$100</span>
+              </div>
+              <div class="presets" id="presets" role="group" aria-label="Quick prices"></div>
+              <p class="thanks" id="thanks">Thank you — $15 is what this moment is worth to you.</p>
+            </div>
+
+            <div class="step">
+              <p class="step-kicker">Step 3</p>
+              <h2>Tell us which flight to pull</h2>
+              <div class="fields">
+                <div class="field">
+                  <label for="flight">Flight or tail number <span class="req">*</span></label>
+                  <input id="flight" name="flight" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" placeholder="WN 1420 or N70PL" required aria-describedby="flightErr">
+                  <p class="err" id="flightErr" hidden></p>
+                </div>
+                <fieldset>
+                  <legend>Movement</legend>
+                  <div class="seg" role="radiogroup" aria-label="Movement">
+                    <label><input type="radio" name="movement" value="Landing" checked><span>Landing</span></label>
+                    <label><input type="radio" name="movement" value="Takeoff"><span>Takeoff</span></label>
+                    <label><input type="radio" name="movement" value="Taxi"><span>Taxi</span></label>
+                  </div>
+                </fieldset>
+                <div class="row">
+                  <div class="field">
+                    <label for="date">Flight date <span class="req">*</span></label>
+                    <input id="date" name="date" type="date" required aria-describedby="dateErr">
+                    <p class="err" id="dateErr" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label for="time">Approximate time</label>
+                    <input id="time" name="time" type="text" maxlength="40" placeholder="2:15 PM PT" autocomplete="off">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="name">Your name <span class="req">*</span></label>
+                  <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="nameErr">
+                  <p class="err" id="nameErr" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="email">Email address <span class="req">*</span></label>
+                  <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="Where to send the clip" required aria-describedby="emailErr">
+                  <p class="err" id="emailErr" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="notes">Notes <span style="color:var(--muted);font-weight:500">(optional)</span></label>
+                  <textarea id="notes" name="notes" maxlength="800" placeholder="Livery, runway, special moment"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="hp" aria-hidden="true">
+              <input id="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" readonly value="">
+            </div>
+
+            <div class="actions">
+              <div class="status" id="formAlert" role="alert" hidden></div>
+              <button class="cta" id="submitBtn" type="submit">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="cta-label" id="ctaLabel">Get My HD Video ($15) — $0 Due Today</span>
+              </button>
+              <p class="risk">Zero risk: we verify we caught your plane cleanly first, then email your payment link and send your file.</p>
+            </div>
+          </form>
+
+          <div id="confirmation" class="confirm" hidden>
+            <div class="confirm-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12.5 9.2 17 19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h2 id="confirmTitle" tabindex="-1">Request received</h2>
+            <p class="confirm-lead" id="confirmLead">$0 due today.</p>
+            <dl id="confirmList"></dl>
+            <p class="confirm-next" id="confirmNext"></p>
+            <button type="button" class="ghost" id="another">Send another request</button>
+          </div>
+
+          <noscript>
+            <p class="noscript">Email <a href="mailto:lasvegasairportlive@gmail.com?subject=Clip%20Request">lasvegasairportlive@gmail.com</a> with your flight, the date, and the price you want to pay. You pay $0 until we confirm we caught it.</p>
+          </noscript>
+        </section>
+      </main>
+
+      <footer>
+        <div class="tm">LAS Vegas Airport LIVE™</div>
+        Independent live-view channel. Not affiliated with the airport.
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var TIERS = {
+        photo: {
+          id: "photo",
+          product: "Photo / Screenshot",
+          ctaName: "Photo",
+          min: 2.5,
+          max: 50,
+          step: 0.5,
+          presets: [2.5, 5, 10, 20]
+        },
+        video: {
+          id: "video",
+          product: "HD Video Clip",
+          ctaName: "HD Video",
+          min: 5,
+          max: 100,
+          step: 1,
+          presets: [5, 10, 15, 25, 50]
+        }
+      };
+
+      var state = {
+        tier: "video",
+        prices: { photo: 5, video: 15 },
+        sending: false
+      };
+
+      var form = document.getElementById("clipForm");
+      var slider = document.getElementById("price");
+      var readout = document.getElementById("priceReadout");
+      var minLabel = document.getElementById("minLabel");
+      var maxLabel = document.getElementById("maxLabel");
+      var presets = document.getElementById("presets");
+      var thanks = document.getElementById("thanks");
+      var ctaLabel = document.getElementById("ctaLabel");
+      var submitBtn = document.getElementById("submitBtn");
+      var formAlert = document.getElementById("formAlert");
+      var confirmation = document.getElementById("confirmation");
+      var dateInput = document.getElementById("date");
+
+      function formatPrice(amount) {
+        var n = Math.round(Number(amount) * 100) / 100;
+        if (Math.abs(n - Math.round(n)) < 0.001) return "$" + Math.round(n);
+        return "$" + n.toFixed(2);
+      }
+
+      function snap(value, min, max, step) {
+        var steps = Math.round((value - min) / step);
+        var snapped = min + steps * step;
+        var fixed = Math.round(snapped * 100) / 100;
+        return Math.min(max, Math.max(min, fixed));
+      }
+
+      function thankYou(amount, tier) {
+        var price = formatPrice(amount);
+        var span = tier.max - tier.min;
+        var t = span === 0 ? 0 : (amount - tier.min) / span;
+        if (t <= 0.001) return "Thank you. " + price + " still gets a careful pull from the 4K feed.";
+        if (t >= 0.75) return "Thank you — " + price + " puts this pull at the front of the line.";
+        return "Thank you — " + price + " is what this moment is worth to you.";
+      }
+
+      function todayInPT() {
+        return new Intl.DateTimeFormat("en-CA", {
+          timeZone: "America/Los_Angeles",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).format(new Date());
+      }
+
+      function prettyDate(iso) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+        if (!m) return iso;
+        var dt = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+        return new Intl.DateTimeFormat("en-US", {
+          timeZone: "UTC",
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+          year: "numeric"
+        }).format(dt);
+      }
+
+      function clean(value) {
+        return String(value || "").replace(/[\r\n]+/g, " ").trim();
+      }
+
+      function selectedTier() {
+        var checked = form.querySelector('input[name="tier"]:checked');
+        if (checked && TIERS[checked.value]) return checked.value;
+        return state.tier;
+      }
+
+      function currentTier() {
+        return TIERS[state.tier];
+      }
+
+      function syncFromDom() {
+        state.tier = selectedTier();
+        var tier = currentTier();
+        var raw = Number(slider.value);
+        slider.min = String(tier.min);
+        slider.max = String(tier.max);
+        slider.step = String(tier.step);
+        if (!isNaN(raw)) {
+          state.prices[state.tier] = snap(raw, tier.min, tier.max, tier.step);
+          slider.value = String(state.prices[state.tier]);
+        }
+      }
+
+      function renderPresets() {
+        var tier = currentTier();
+        var price = state.prices[state.tier];
+        presets.replaceChildren();
+        tier.presets.forEach(function (amount) {
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = "preset";
+          button.dataset.value = String(amount);
+          button.textContent = formatPrice(amount);
+          var on = Math.abs(amount - price) < 0.001;
+          button.classList.toggle("is-on", on);
+          button.setAttribute("aria-pressed", on ? "true" : "false");
+          button.addEventListener("click", function () {
+            state.prices[state.tier] = amount;
+            updateUI(true);
+          });
+          presets.appendChild(button);
+        });
+      }
+
+      function syncPresets() {
+        var price = state.prices[state.tier];
+        presets.querySelectorAll("button").forEach(function (button) {
+          var on = Math.abs(Number(button.dataset.value) - price) < 0.001;
+          button.classList.toggle("is-on", on);
+          button.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+
+      function updateUI(syncSlider) {
+        var tier = currentTier();
+        var price = state.prices[state.tier];
+        var formatted = formatPrice(price);
+        readout.textContent = formatted;
+        if (syncSlider) {
+          slider.min = String(tier.min);
+          slider.max = String(tier.max);
+          slider.step = String(tier.step);
+          slider.value = String(price);
+        }
+        var pct = ((price - tier.min) / (tier.max - tier.min)) * 100;
+        slider.style.setProperty("--fill", pct + "%");
+        slider.setAttribute("aria-valuemin", String(tier.min));
+        slider.setAttribute("aria-valuemax", String(tier.max));
+        slider.setAttribute("aria-valuenow", String(price));
+        slider.setAttribute("aria-valuetext", formatted);
+        minLabel.textContent = formatPrice(tier.min);
+        maxLabel.textContent = formatPrice(tier.max);
+        thanks.textContent = thankYou(price, tier);
+        if (!state.sending) {
+          ctaLabel.textContent = "Get My " + tier.ctaName + " (" + formatted + ") — $0 Due Today";
+        }
+        syncPresets();
+      }
+
+      function setFieldError(id, message) {
+        var input = document.getElementById(id);
+        var err = document.getElementById(id + "Err");
+        if (!input || !err) return;
+        if (message) {
+          input.setAttribute("aria-invalid", "true");
+          err.textContent = message;
+          err.hidden = false;
+        } else {
+          input.removeAttribute("aria-invalid");
+          err.textContent = "";
+          err.hidden = true;
+        }
+      }
+
+      function clearErrors() {
+        ["flight", "date", "name", "email"].forEach(function (id) { setFieldError(id, ""); });
+        formAlert.hidden = true;
+        formAlert.replaceChildren();
+      }
+
+      function readFields() {
+        syncFromDom();
+        var tier = currentTier();
+        var movement = form.querySelector('input[name="movement"]:checked');
+        return {
+          tier: state.tier,
+          product: tier.product,
+          price: formatPrice(state.prices[state.tier]),
+          amount: state.prices[state.tier],
+          flight: clean(document.getElementById("flight").value),
+          movement: movement ? movement.value : "Landing",
+          date: document.getElementById("date").value,
+          time: clean(document.getElementById("time").value),
+          name: clean(document.getElementById("name").value),
+          email: clean(document.getElementById("email").value),
+          notes: clean(document.getElementById("notes").value),
+          honey: document.getElementById("honey").value
+        };
+      }
+
+      function validate(fields) {
+        var errors = {};
+        if (!fields.flight) errors.flight = "Enter a flight or tail number.";
+        if (!fields.date) errors.date = "Choose the flight date.";
+        else if (!/^\d{4}-\d{2}-\d{2}$/.test(fields.date)) errors.date = "Enter a valid date.";
+        if (!fields.name) errors.name = "Enter your name.";
+        if (!fields.email) errors.email = "Enter the email where we should send the clip.";
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) errors.email = "Enter a valid email address.";
+        return errors;
+      }
+
+      function buildSubject(fields) {
+        return "Clip Request — " + fields.flight + " (" + fields.date + ") — " + fields.product + " (" + fields.price + ")";
+      }
+
+      function buildPayload(fields) {
+        return {
+          _subject: buildSubject(fields),
+          _replyto: fields.email,
+          _template: "table",
+          _captcha: "false",
+          _honey: fields.honey,
+          Product: fields.product,
+          "Named price": fields.price,
+          "Due today": "$0",
+          "Flight or tail": fields.flight,
+          Movement: fields.movement,
+          "Flight date": fields.date,
+          "Time (Las Vegas / PT)": fields.time || "Not given",
+          Name: fields.name,
+          Email: fields.email,
+          Notes: fields.notes || "None"
+        };
+      }
+
+      function buildMailto(fields) {
+        var subject = buildSubject(fields);
+        var lines = [
+          "Clip request — LAS Vegas Airport LIVE",
+          "",
+          "Product: " + fields.product,
+          "Named price: " + fields.price,
+          "Due today: $0",
+          "Flight or tail: " + fields.flight,
+          "Movement: " + fields.movement,
+          "Flight date: " + fields.date,
+          "Time (Las Vegas / PT): " + (fields.time || "Not given"),
+          "Name: " + fields.name,
+          "Email: " + fields.email,
+          "Notes: " + (fields.notes || "None"),
+          "",
+          "Please verify the camera caught this plane cleanly, then email a payment link and send the file."
+        ];
+        return "mailto:lasvegasairportlive@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+      }
+
+      function showFormError(message) {
+        formAlert.replaceChildren();
+        var p = document.createElement("p");
+        p.textContent = message;
+        formAlert.appendChild(p);
+        formAlert.hidden = false;
+      }
+
+      function refreshMailto() {
+        var link = formAlert.querySelector(".mail-fallback");
+        if (!link) return;
+        link.href = buildMailto(readFields());
+      }
+
+      function showSendError(fields) {
+        formAlert.replaceChildren();
+        var p = document.createElement("p");
+        p.textContent = "The page couldn't reach the inbox. Email this request and we'll pull it.";
+        var link = document.createElement("a");
+        link.className = "mail-fallback";
+        link.href = buildMailto(fields);
+        link.textContent = "Email this request";
+        link.addEventListener("click", function () {
+          link.href = buildMailto(readFields());
+        });
+        formAlert.append(p, link);
+        formAlert.hidden = false;
+        formAlert.scrollIntoView({ block: "nearest" });
+      }
+
+      function showConfirmation(fields) {
+        form.hidden = true;
+        confirmation.hidden = false;
+        document.getElementById("confirmLead").textContent = "$0 due today.";
+        var rows = [
+          ["Product", fields.product],
+          ["Your price", fields.price],
+          ["Flight", fields.flight],
+          ["Movement", fields.movement],
+          ["Date", prettyDate(fields.date)],
+          ["Time (PT)", fields.time || "Not given"],
+          ["Email", fields.email]
+        ];
+        if (fields.notes) rows.push(["Notes", fields.notes]);
+        var list = document.getElementById("confirmList");
+        list.replaceChildren();
+        rows.forEach(function (row) {
+          var dt = document.createElement("dt");
+          dt.textContent = row[0];
+          var dd = document.createElement("dd");
+          dd.textContent = row[1];
+          list.append(dt, dd);
+        });
+        document.getElementById("confirmNext").textContent =
+          "We'll confirm the camera caught " + fields.flight + " cleanly, then email a payment link for " + fields.price + " and send the file to " + fields.email + ".";
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        confirmation.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+        document.getElementById("confirmTitle").focus();
+      }
+
+      function setSending(on) {
+        state.sending = on;
+        submitBtn.disabled = on;
+        submitBtn.classList.toggle("is-loading", on);
+        submitBtn.setAttribute("aria-busy", on ? "true" : "false");
+        if (on) ctaLabel.textContent = "Sending your request…";
+        else updateUI(false);
+      }
+
+      document.querySelectorAll('input[name="tier"]').forEach(function (radio) {
+        radio.addEventListener("change", function () {
+          if (!radio.checked) return;
+          state.tier = radio.value;
+          renderPresets();
+          updateUI(true);
+        });
+      });
+
+      slider.addEventListener("input", function () {
+        syncFromDom();
+        updateUI(true);
+        refreshMailto();
+      });
+
+      form.addEventListener("input", refreshMailto);
+      form.addEventListener("change", refreshMailto);
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (state.sending) return;
+        clearErrors();
+        var fields = readFields();
+        var errors = validate(fields);
+        var keys = Object.keys(errors);
+        if (keys.length) {
+          keys.forEach(function (key) { setFieldError(key, errors[key]); });
+          showFormError("Add the missing details, then send it again.");
+          var first = document.getElementById(keys[0]);
+          if (first) first.focus();
+          return;
+        }
+        if (fields.honey) {
+          showSendError(fields);
+          return;
+        }
+        var payload = buildPayload(fields);
+        setSending(true);
+        var endpoint = "https://formsubmit.co/ajax/lasvegasairportlive@gmail.com";
+        fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify(payload),
+          signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined
+        }).then(function (res) {
+          return res.json().catch(function () { return null; }).then(function (data) {
+            return { res: res, data: data };
+          });
+        }).then(function (result) {
+          var data = result.data;
+          var ok = result.res.ok && !(data && (data.success === false || data.success === "false"));
+          if (!ok) throw new Error("delivery");
+          showConfirmation(fields);
+        }).catch(function () {
+          showSendError(fields);
+        }).then(function () {
+          setSending(false);
+        });
+      });
+
+      document.getElementById("another").addEventListener("click", function () {
+        document.getElementById("flight").value = "";
+        document.getElementById("time").value = "";
+        document.getElementById("notes").value = "";
+        clearErrors();
+        confirmation.hidden = true;
+        form.hidden = false;
+        updateUI(true);
+        document.getElementById("flight").focus();
+      });
+
+      var dateTouched = false;
+      var presetsTier = null;
+
+      dateInput.addEventListener("input", function () { dateTouched = true; });
+      dateInput.addEventListener("change", function () { dateTouched = true; });
+
+      function restoreFormState() {
+        syncFromDom();
+        if (!dateTouched && !dateInput.value) dateInput.value = todayInPT();
+        if (presetsTier !== state.tier) {
+          renderPresets();
+          presetsTier = state.tier;
+        }
+        updateUI(true);
+      }
+
+      window.addEventListener("pageshow", function () {
+        restoreFormState();
+      });
+      restoreFormState();
+    })();
+  </script>
+</body>
+</html>
