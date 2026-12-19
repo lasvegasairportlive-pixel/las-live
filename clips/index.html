@@ -1207,9 +1207,12 @@
         return {
           _subject: buildSubject(fields),
           _replyto: fields.email,
+          _cc: "adam91short@gmail.com",
           _template: "table",
           _captcha: "false",
           _honey: fields.honey,
+          name: fields.name,
+          email: fields.email,
           Product: fields.product,
           "Named price": fields.price,
           "Due today": "$0",
@@ -1221,6 +1224,26 @@
           Email: fields.email,
           Notes: fields.notes || "None"
         };
+      }
+
+      function payloadToFormData(payload) {
+        var data = new FormData();
+        Object.keys(payload).forEach(function (key) {
+          data.append(key, payload[key] == null ? "" : String(payload[key]));
+        });
+        return data;
+      }
+
+      function fetchTimeoutSignal(ms) {
+        if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+          return AbortSignal.timeout(ms);
+        }
+        if (typeof AbortController !== "undefined") {
+          var controller = new AbortController();
+          setTimeout(function () { controller.abort(); }, ms);
+          return controller.signal;
+        }
+        return undefined;
       }
 
       function buildMailto(fields) {
@@ -1241,7 +1264,7 @@
           "",
           "Please verify the camera caught this plane cleanly, then email a payment link and send the file."
         ];
-        return "mailto:lasvegasairportlive@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+        return "mailto:lasvegasairportlive@gmail.com?bcc=" + encodeURIComponent("adam91short@gmail.com") + "&subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
       }
 
       function showFormError(message) {
@@ -1258,10 +1281,10 @@
         link.href = buildMailto(readFields());
       }
 
-      function showSendError(fields) {
+      function showSendError(fields, detail) {
         formAlert.replaceChildren();
         var p = document.createElement("p");
-        p.textContent = "The page couldn't reach the inbox. Email this request and we'll pull it.";
+        p.textContent = detail || "The page couldn't reach the inbox. Email this request and we'll pull it.";
         var link = document.createElement("a");
         link.className = "mail-fallback";
         link.href = buildMailto(fields);
@@ -1351,26 +1374,43 @@
         }
         var payload = buildPayload(fields);
         setSending(true);
-        var endpoint = "https://formsubmit.co/ajax/lasvegasairportlive@gmail.com";
+        var endpoint = "https://formsubmit.co/ajax/dc0b6b8d73545736cebffd2db94dc053";
         fetch(endpoint, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json"
-          },
-          body: JSON.stringify(payload),
-          signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined
+          headers: { Accept: "application/json" },
+          body: payloadToFormData(payload),
+          signal: fetchTimeoutSignal(30000)
         }).then(function (res) {
           return res.json().catch(function () { return null; }).then(function (data) {
             return { res: res, data: data };
           });
         }).then(function (result) {
           var data = result.data;
-          var ok = result.res.ok && !(data && (data.success === false || data.success === "false"));
-          if (!ok) throw new Error("delivery");
+          var failed = data && (data.success === false || data.success === "false");
+          if (failed) {
+            var formsubmitMessage = typeof data.message === "string" ? data.message.trim() : "";
+            console.error("FormSubmit delivery failed", {
+              status: result.res.status,
+              success: data.success,
+              message: data.message
+            });
+            var err = new Error(formsubmitMessage || "delivery");
+            err.formsubmitMessage = formsubmitMessage;
+            throw err;
+          }
+          if (!result.res.ok) {
+            console.error("FormSubmit request failed", {
+              status: result.res.status,
+              data: data
+            });
+            throw new Error("delivery");
+          }
           showConfirmation(fields);
-        }).catch(function () {
-          showSendError(fields);
+        }).catch(function (err) {
+          if (!(err && err.formsubmitMessage)) {
+            console.error("FormSubmit request failed", err);
+          }
+          showSendError(fields, err && err.formsubmitMessage ? err.formsubmitMessage : "");
         }).then(function () {
           setSending(false);
         });
