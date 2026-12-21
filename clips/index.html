@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070b14">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Name your price for the actual 4K photo or video of your flight at Harry Reid (LAS). Pay $0 today. You only pay after we confirm our camera caught your plane cleanly.">
-  <meta property="og:title" content="Get the Actual 4K Footage of Your Flight in Las Vegas">
-  <meta property="og:description" content="Name your price. Pay $0 today. You only pay after we confirm our camera caught your plane cleanly.">
+  <meta name="description" content="Name your price for the actual 4K photo or video of a flight at Harry Reid (LAS). For passengers, pilots, crew, family at the airport, plane spotters, aviation fans, and anyone who saw a cool flight on the livestream. Pay $0 today. You only pay if we find the clip.">
+  <meta property="og:title" content="Get the Actual 4K Footage of a Las Vegas Flight">
+  <meta property="og:description" content="Name your price. Pay $0 today. Passengers, pilots, crew, family, plane spotters, and livestream viewers can request the HD clip or high-res photo. You only pay if we find it.">
   <meta property="og:type" content="website">
-  <title>Get Your Flight Footage — LAS Vegas Airport LIVE</title>
+  <title>Get Flight Footage — LAS Vegas Airport LIVE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://formsubmit.co">
+  <link rel="preconnect" href="https://script.google.com">
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23CE3F22'/%3E%3C/svg%3E">
   <style>
@@ -733,6 +733,13 @@
       font-size: 14.5px;
       line-height: 1.45;
     }
+    .confirm-follow {
+      margin: 12px 0 0;
+      color: var(--silver);
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+    .confirm-follow a { color: var(--gold); }
     .ghost {
       margin-top: 14px;
       width: 100%;
@@ -834,8 +841,8 @@
       <main>
         <section class="hero">
           <p class="live"><span class="dot" aria-hidden="true"></span>LIVE 24/7 • HARRY REID (LAS)</p>
-          <h1>Get the Actual <em>4K Footage</em> of Your Flight in Las Vegas.</h1>
-          <p class="sub">Name your price. <strong>Pay $0 today.</strong> You only pay after we confirm our camera caught your plane cleanly.</p>
+          <h1>Get the Actual <em>4K Footage</em> of a Las Vegas Flight.</h1>
+          <p class="sub">For passengers, pilots, crew, family waiting at the airport, plane spotters, aviation fans, and anyone who saw a cool flight or landing on the livestream. Name your price. <strong>Pay $0 today.</strong> You only pay if we find the clip.</p>
           <ul class="values">
             <li>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.2 6.2 11.5 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -897,11 +904,11 @@
 
             <div class="step">
               <p class="step-kicker">Step 3</p>
-              <h2>Tell us which flight to pull</h2>
+              <h2>Tell us which flight or landing to pull</h2>
               <div class="fields">
                 <div class="field">
                   <label for="flight">Flight or tail number <span class="req">*</span></label>
-                  <input id="flight" name="flight" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" placeholder="WN 1420 or N70PL" required aria-describedby="flightErr">
+                  <input id="flight" name="flight" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" placeholder="WN 1420, N70PL, or spotted" required aria-describedby="flightErr">
                   <p class="err" id="flightErr" hidden></p>
                 </div>
                 <fieldset>
@@ -914,7 +921,7 @@
                 </fieldset>
                 <div class="row">
                   <div class="field">
-                    <label for="date">Flight date <span class="req">*</span></label>
+                    <label for="date">Date of the flight <span class="req">*</span></label>
                     <input id="date" name="date" type="date" required aria-describedby="dateErr">
                     <p class="err" id="dateErr" hidden></p>
                   </div>
@@ -930,18 +937,18 @@
                 </div>
                 <div class="field">
                   <label for="email">Email address <span class="req">*</span></label>
-                  <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="Where to send the clip" required aria-describedby="emailErr">
+                  <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="Where to send the clip or photo" required aria-describedby="emailErr">
                   <p class="err" id="emailErr" hidden></p>
                 </div>
                 <div class="field">
                   <label for="notes">Notes <span style="color:var(--muted);font-weight:500">(optional)</span></label>
-                  <textarea id="notes" name="notes" maxlength="800" placeholder="Livery, runway, special moment"></textarea>
+                  <textarea id="notes" name="notes" maxlength="800" placeholder="Livery, runway, where you were watching, special moment"></textarea>
                 </div>
               </div>
             </div>
 
             <div class="hp" aria-hidden="true">
-              <input id="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" readonly value="">
+              <input id="honey" type="text" name="honey" tabindex="-1" autocomplete="off" readonly value="">
             </div>
 
             <div class="actions">
@@ -950,7 +957,7 @@
                 <span class="spinner" aria-hidden="true"></span>
                 <span class="cta-label" id="ctaLabel">Get My HD Video ($15) — $0 Due Today</span>
               </button>
-              <p class="risk">Zero risk: we verify we caught your plane cleanly first, then email your payment link and send your file.</p>
+              <p class="risk">Zero risk: we verify we caught the plane cleanly first, then email your payment link and send your file.</p>
             </div>
           </form>
 
@@ -958,15 +965,16 @@
             <div class="confirm-mark" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M5 12.5 9.2 17 19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
-            <h2 id="confirmTitle" tabindex="-1">Request received</h2>
-            <p class="confirm-lead" id="confirmLead">$0 due today.</p>
+            <h2 id="confirmTitle" tabindex="-1">Thank you</h2>
+            <p class="confirm-lead" id="confirmLead">$0 due today — only pay if we find your clip.</p>
             <dl id="confirmList"></dl>
-            <p class="confirm-next" id="confirmNext"></p>
+            <p class="confirm-next" id="confirmNext">Your request was received. We'll check the footage and email you back.</p>
+            <p class="confirm-follow">If you don't hear back from us in a few days, feel free to reach out at <a href="mailto:lasvegasairportlive@gmail.com">lasvegasairportlive@gmail.com</a>.</p>
             <button type="button" class="ghost" id="another">Send another request</button>
           </div>
 
           <noscript>
-            <p class="noscript">Email <a href="mailto:lasvegasairportlive@gmail.com?subject=Clip%20Request">lasvegasairportlive@gmail.com</a> with your flight, the date, and the price you want to pay. You pay $0 until we confirm we caught it.</p>
+            <p class="noscript">Email <a href="mailto:lasvegasairportlive@gmail.com?subject=Clip%20Request">lasvegasairportlive@gmail.com</a> with the flight or tail number, the date, and the price you want to pay. You pay $0 until we confirm we caught it.</p>
           </noscript>
         </section>
       </main>
@@ -1191,10 +1199,10 @@
       function validate(fields) {
         var errors = {};
         if (!fields.flight) errors.flight = "Enter a flight or tail number.";
-        if (!fields.date) errors.date = "Choose the flight date.";
+        if (!fields.date) errors.date = "Choose the date of the flight.";
         else if (!/^\d{4}-\d{2}-\d{2}$/.test(fields.date)) errors.date = "Enter a valid date.";
         if (!fields.name) errors.name = "Enter your name.";
-        if (!fields.email) errors.email = "Enter the email where we should send the clip.";
+        if (!fields.email) errors.email = "Enter the email where we should send the clip or photo.";
         else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) errors.email = "Enter a valid email address.";
         return errors;
       }
@@ -1205,33 +1213,17 @@
 
       function buildPayload(fields) {
         return {
-          _subject: buildSubject(fields),
-          _replyto: fields.email,
-          _cc: "adam91short@gmail.com",
-          _template: "table",
-          _captcha: "false",
-          _honey: fields.honey,
+          flight: fields.flight,
+          movement: fields.movement,
+          date: fields.date,
+          time: fields.time || "",
           name: fields.name,
           email: fields.email,
-          Product: fields.product,
-          "Named price": fields.price,
-          "Due today": "$0",
-          "Flight or tail": fields.flight,
-          Movement: fields.movement,
-          "Flight date": fields.date,
-          "Time (Las Vegas / PT)": fields.time || "Not given",
-          Name: fields.name,
-          Email: fields.email,
-          Notes: fields.notes || "None"
+          product: fields.product,
+          price: fields.price,
+          notes: fields.notes || "",
+          honey: fields.honey || ""
         };
-      }
-
-      function payloadToFormData(payload) {
-        var data = new FormData();
-        Object.keys(payload).forEach(function (key) {
-          data.append(key, payload[key] == null ? "" : String(payload[key]));
-        });
-        return data;
       }
 
       function fetchTimeoutSignal(ms) {
@@ -1284,7 +1276,7 @@
       function showSendError(fields, detail) {
         formAlert.replaceChildren();
         var p = document.createElement("p");
-        p.textContent = detail || "The page couldn't reach the inbox. Email this request and we'll pull it.";
+        p.textContent = detail || "We couldn't send this request just now. Email it to us and we'll pull the footage.";
         var link = document.createElement("a");
         link.className = "mail-fallback";
         link.href = buildMailto(fields);
@@ -1300,7 +1292,7 @@
       function showConfirmation(fields) {
         form.hidden = true;
         confirmation.hidden = false;
-        document.getElementById("confirmLead").textContent = "$0 due today.";
+        document.getElementById("confirmLead").textContent = "$0 due today — only pay if we find your clip.";
         var rows = [
           ["Product", fields.product],
           ["Your price", fields.price],
@@ -1321,7 +1313,7 @@
           list.append(dt, dd);
         });
         document.getElementById("confirmNext").textContent =
-          "We'll confirm the camera caught " + fields.flight + " cleanly, then email a payment link for " + fields.price + " and send the file to " + fields.email + ".";
+          "Your request was received. We'll check the footage for " + fields.flight + " and email you back at " + fields.email + ". $0 due today — only pay if we find your clip.";
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         confirmation.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
         document.getElementById("confirmTitle").focus();
@@ -1354,7 +1346,7 @@
       form.addEventListener("input", refreshMailto);
       form.addEventListener("change", refreshMailto);
 
-      form.addEventListener("submit", function (event) {
+      form.addEventListener("submit", async function (event) {
         event.preventDefault();
         if (state.sending) return;
         clearErrors();
@@ -1374,46 +1366,34 @@
         }
         var payload = buildPayload(fields);
         setSending(true);
-        var endpoint = "https://formsubmit.co/ajax/dc0b6b8d73545736cebffd2db94dc053";
-        fetch(endpoint, {
-          method: "POST",
-          headers: { Accept: "application/json" },
-          body: payloadToFormData(payload),
-          signal: fetchTimeoutSignal(30000)
-        }).then(function (res) {
-          return res.json().catch(function () { return null; }).then(function (data) {
-            return { res: res, data: data };
+        var endpoint = "https://script.google.com/macros/s/AKfycbxrD-Wzs2VYSGT3IOMHJu73yqzhlPNPTl4W0bObQfJ7vgCC0nhbdiSYNVL7T1JDA3Lo/exec";
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+            redirect: "follow",
+            signal: fetchTimeoutSignal(30000)
           });
-        }).then(function (result) {
-          var data = result.data;
-          var failed = data && (data.success === false || data.success === "false");
-          if (failed) {
-            var formsubmitMessage = typeof data.message === "string" ? data.message.trim() : "";
-            console.error("FormSubmit delivery failed", {
-              status: result.res.status,
-              success: data.success,
-              message: data.message
-            });
-            var err = new Error(formsubmitMessage || "delivery");
-            err.formsubmitMessage = formsubmitMessage;
-            throw err;
-          }
-          if (!result.res.ok) {
-            console.error("FormSubmit request failed", {
-              status: result.res.status,
+          const data = await res.json();
+          if (res.ok && data && data.ok === true) {
+            showConfirmation(fields);
+          } else {
+            console.error("Clip request delivery failed", {
+              status: res.status,
               data: data
             });
-            throw new Error("delivery");
+            var failMessage = data && typeof data.error === "string" && data.error.trim()
+              ? data.error.trim()
+              : "We couldn't send this request just now. Email it to us and we'll pull the footage.";
+            showSendError(fields, failMessage);
           }
-          showConfirmation(fields);
-        }).catch(function (err) {
-          if (!(err && err.formsubmitMessage)) {
-            console.error("FormSubmit request failed", err);
-          }
-          showSendError(fields, err && err.formsubmitMessage ? err.formsubmitMessage : "");
-        }).then(function () {
+        } catch (err) {
+          console.error("Clip request failed", err);
+          showSendError(fields, "We couldn't send this request just now. Email it to us and we'll pull the footage.");
+        } finally {
           setSending(false);
-        });
+        }
       });
 
       document.getElementById("another").addEventListener("click", function () {
