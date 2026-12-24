@@ -755,7 +755,14 @@
     .ghost:hover { border-color: rgba(255, 255, 255, 0.4); }
     .ghost:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
 
-    .hp { display: none; }
+    .hp {
+      position: absolute;
+      left: -10000px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
     .noscript {
       margin-top: 12px;
       color: var(--silver);
@@ -947,8 +954,12 @@
               </div>
             </div>
 
+            <input type="hidden" id="productField" name="product" value="HD Video Clip">
+            <input type="hidden" id="priceField" name="price" value="$15">
+            <input type="hidden" id="elapsedMs" name="elapsedMs" value="0">
             <div class="hp" aria-hidden="true">
-              <input id="honey" type="text" name="honey" tabindex="-1" autocomplete="off" readonly value="">
+              <label for="honey">Company website</label>
+              <input id="honey" type="text" name="honey" tabindex="-1" autocomplete="off" value="">
             </div>
 
             <div class="actions">
@@ -1009,10 +1020,18 @@
         }
       };
 
+      var MIN_SUBMIT_MS = 3000;
+      var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      var ALLOWED_PRODUCTS = {
+        "Photo / Screenshot": true,
+        "HD Video Clip": true
+      };
+
       var state = {
         tier: "video",
         prices: { photo: 5, video: 15 },
-        sending: false
+        sending: false,
+        openedAt: Date.now()
       };
 
       var form = document.getElementById("clipForm");
@@ -1072,8 +1091,47 @@
         }).format(dt);
       }
 
+      function asText(value) {
+        if (value == null) return "";
+        var type = typeof value;
+        if (type === "string" || type === "number" || type === "boolean") {
+          return String(value);
+        }
+        return "";
+      }
+
       function clean(value) {
-        return String(value || "").replace(/[\r\n]+/g, " ").trim();
+        return asText(value).replace(/[\r\n]+/g, " ").trim();
+      }
+
+      function elapsedMs() {
+        return Math.max(0, Date.now() - state.openedAt);
+      }
+
+      function isValidEmail(value) {
+        var email = clean(value);
+        if (!email || email.length > 120) return false;
+        if (email.indexOf("[object ") !== -1) return false;
+        return EMAIL_RE.test(email);
+      }
+
+      function isValidPrice(value, tier) {
+        var text = clean(value);
+        if (!/^\$\d+(?:\.\d{1,2})?$/.test(text)) return false;
+        var amount = Number(text.slice(1));
+        if (!isFinite(amount)) return false;
+        var current = tier || currentTier();
+        return amount + 0.001 >= current.min && amount - 0.001 <= current.max;
+      }
+
+      function syncHiddenFields() {
+        var tier = currentTier();
+        var productField = document.getElementById("productField");
+        var priceField = document.getElementById("priceField");
+        var elapsedField = document.getElementById("elapsedMs");
+        if (productField) productField.value = tier.product;
+        if (priceField) priceField.value = formatPrice(state.prices[state.tier]);
+        if (elapsedField) elapsedField.value = String(elapsedMs());
       }
 
       function selectedTier() {
@@ -1152,6 +1210,7 @@
         if (!state.sending) {
           ctaLabel.textContent = "Get My " + tier.ctaName + " (" + formatted + ") — $0 Due Today";
         }
+        syncHiddenFields();
         syncPresets();
       }
 
@@ -1180,19 +1239,21 @@
         syncFromDom();
         var tier = currentTier();
         var movement = form.querySelector('input[name="movement"]:checked');
+        syncHiddenFields();
         return {
           tier: state.tier,
-          product: tier.product,
-          price: formatPrice(state.prices[state.tier]),
+          product: clean(tier.product),
+          price: clean(formatPrice(state.prices[state.tier])),
           amount: state.prices[state.tier],
           flight: clean(document.getElementById("flight").value),
-          movement: movement ? movement.value : "Landing",
-          date: document.getElementById("date").value,
+          movement: movement ? clean(movement.value) : "Landing",
+          date: clean(document.getElementById("date").value),
           time: clean(document.getElementById("time").value),
           name: clean(document.getElementById("name").value),
           email: clean(document.getElementById("email").value),
           notes: clean(document.getElementById("notes").value),
-          honey: document.getElementById("honey").value
+          honey: clean(document.getElementById("honey").value),
+          elapsedMs: elapsedMs()
         };
       }
 
@@ -1203,8 +1264,19 @@
         else if (!/^\d{4}-\d{2}-\d{2}$/.test(fields.date)) errors.date = "Enter a valid date.";
         if (!fields.name) errors.name = "Enter your name.";
         if (!fields.email) errors.email = "Enter the email where we should send the clip or photo.";
-        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) errors.email = "Enter a valid email address.";
+        else if (!isValidEmail(fields.email)) errors.email = "Enter a valid email address.";
         return errors;
+      }
+
+      function payloadIsComplete(fields) {
+        return Boolean(
+          fields.flight &&
+          fields.date &&
+          fields.name &&
+          isValidEmail(fields.email) &&
+          ALLOWED_PRODUCTS[fields.product] &&
+          isValidPrice(fields.price)
+        );
       }
 
       function buildSubject(fields) {
@@ -1213,16 +1285,17 @@
 
       function buildPayload(fields) {
         return {
-          flight: fields.flight,
-          movement: fields.movement,
-          date: fields.date,
-          time: fields.time || "",
-          name: fields.name,
-          email: fields.email,
-          product: fields.product,
-          price: fields.price,
-          notes: fields.notes || "",
-          honey: fields.honey || ""
+          flight: clean(fields.flight),
+          movement: clean(fields.movement),
+          date: clean(fields.date),
+          time: clean(fields.time),
+          name: clean(fields.name),
+          email: clean(fields.email),
+          product: clean(fields.product),
+          price: clean(fields.price),
+          notes: clean(fields.notes),
+          honey: clean(fields.honey),
+          elapsedMs: String(Math.max(0, Number(fields.elapsedMs) || 0))
         };
       }
 
@@ -1364,7 +1437,24 @@
           showSendError(fields);
           return;
         }
+        if (fields.elapsedMs < MIN_SUBMIT_MS) {
+          showFormError("Please wait a moment and try again.");
+          return;
+        }
+        if (!payloadIsComplete(fields)) {
+          showFormError("Add the missing details, then send it again.");
+          return;
+        }
         var payload = buildPayload(fields);
+        if (
+          typeof payload.email !== "string" ||
+          typeof payload.product !== "string" ||
+          typeof payload.price !== "string" ||
+          !payloadIsComplete(payload)
+        ) {
+          showFormError("Add the missing details, then send it again.");
+          return;
+        }
         setSending(true);
         var endpoint = "https://script.google.com/macros/s/AKfycbxrD-Wzs2VYSGT3IOMHJu73yqzhlPNPTl4W0bObQfJ7vgCC0nhbdiSYNVL7T1JDA3Lo/exec";
         try {
@@ -1400,6 +1490,8 @@
         document.getElementById("flight").value = "";
         document.getElementById("time").value = "";
         document.getElementById("notes").value = "";
+        document.getElementById("honey").value = "";
+        state.openedAt = Date.now();
         clearErrors();
         confirmation.hidden = true;
         form.hidden = false;
@@ -1424,6 +1516,7 @@
       }
 
       window.addEventListener("pageshow", function () {
+        state.openedAt = Date.now();
         restoreFormState();
       });
       restoreFormState();
